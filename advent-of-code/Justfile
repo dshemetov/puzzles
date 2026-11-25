@@ -107,3 +107,23 @@ _record day part kind year:
     #!/usr/bin/env -S nu --no-config-file
     use aoc.nu
     aoc record {{day}} {{year}} "{{part}}" "{{kind}}" "{{lang}}" "{{variant}}"
+
+# Markdown table of solutions: one row per year and day, one column per language. Pass a year to show only that one.
+table year="":
+    #!/usr/bin/env -S nu --no-config-file
+    let files = (glob solutions/*/d*.* | each {|f|
+        let p = ($f | path parse)
+        {year: ($f | path dirname | path basename), day: ($p.stem | str replace -r '-.*' ''), ext: $p.extension}
+    } | where {|r| $r.ext != "" })
+    let files = if "{{year}}" == "" { $files } else { $files | where year == "{{year}}" }
+    let exts = ($files | get ext | uniq | sort)
+    $files | each {|r| $r | insert key $"($r.year) ($r.day)" } | group-by key | items {|key, rows| {key: $key, rows: $rows} } | sort-by key | each {|g|
+        let have = ($g.rows | get ext | uniq)
+        $exts | reduce --fold {day: $g.key} {|e, acc| $acc | insert $e (if $e in $have { "x" } else { "" }) }
+    } | to md --pretty
+
+# Markdown table of mean run times in ms, laid out like `table`. Needs local inputs; pass a year to time only that one (slow for all).
+time-table year="" runs="3":
+    #!/usr/bin/env -S nu --no-config-file
+    use aoc.nu
+    aoc time-table "{{year}}" ("{{all}}" != "") {{runs}}

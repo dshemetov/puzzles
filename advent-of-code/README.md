@@ -4,6 +4,8 @@
 
 ## Per-day scripts
 
+[SOLUTIONS.md](SOLUTIONS.md) lists which days are solved in which language.
+
 Each day is one self-contained file in `solutions/<year>/dNN.<ext>` that takes an input path
 and prints the two answers, one per line, with per-part timings on stderr. Python, Go, Common Lisp,
 Nushell, Julia, Rust and Mathematica (`.wl`) are supported; a day can exist in several languages at once. Inputs (`inputs/`) and
@@ -24,6 +26,8 @@ just debug 14 2              # Python day under pdb on example 2 (`debug 14 real
 just variant=blocks run 9   # run solutions/<year>/d09-blocks.<ext>, an alternative approach to the same day
 just setup-julia           # one time: the shared Julia environment (@aoc) that days with packages use
 just jl-repl 1              # Julia REPL with day 1 loaded (`input`, `lines`); re-include after edits
+just table                  # markdown table of days by language (see SOLUTIONS.md)
+just time-table 2024         # mean ms per day and language as a markdown table (needs local inputs)
 just time 1                 # hyperfine one day; `just time-year` for the whole year
 ```
 

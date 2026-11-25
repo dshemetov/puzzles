@@ -275,3 +275,31 @@ export def time-year [year: int, all: bool] {
     if $skipped > 0 { print $"skipped ($skipped) files marked 'aoc: skip' \(just all=1 time-year includes them\)" }
     ^hyperfine -N --warmup 1 ...$args
 }
+
+# Markdown table of mean run times in ms: one row per year and day file, one column per language.
+# Days without a local input are left blank, and failed runs show `err`.
+export def time-table [year: string, all: bool, runs: int] {
+    let years = if $year == "" { ls solutions | where type == dir | get name | path basename | sort } else { [$year] }
+    let json = mktemp --suffix .json
+    mut rows = []
+    for y in $years {
+        for file in (solution-files ($y | into int) "*") {
+            if not $all and (skipped $file) { continue }
+            let n = parse-name $file
+            let input = input-path $n.day ($y | into int)
+            let name = $"($y) d(pad $n.day)(if $n.variant == '' { '' } else { '-' + $n.variant })"
+            let ms = if not ($input | path exists) { "" } else {
+                let argv = runner $file $input | str join ' '
+                let r = ^hyperfine -N --warmup 1 --runs $runs --export-json $json $argv | complete
+                if $r.exit_code != 0 { "err" } else { (open $json).results.0.summary.time_wall_clock.mean * 1000 | math round | into string }
+            }
+            print --stderr $"($name) ($n.ext): ($ms)"
+            $rows = $rows | append {name: $name, ext: $n.ext, ms: $ms}
+        }
+    }
+    rm -f $json
+    let exts = $rows | get ext | uniq | sort
+    $rows | group-by name | items {|name, rs|
+        $exts | reduce --fold {day: $name} {|e, acc| $acc | insert $e ($rs | where ext == $e | get ms.0? | default "") }
+    } | sort-by day | to md --pretty
+}
