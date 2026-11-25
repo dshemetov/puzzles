@@ -14,14 +14,14 @@ import time
 
 
 def part_a(s: str) -> int:
-    s = [int(x) for x in s.strip("\n").split("\n")]
-    return sum(x // 3 - 2 for x in s)
+    n = [int(x) for x in s.strip("\n").split("\n")]
+    return sum(x // 3 - 2 for x in n)
 
 
 def part_b(s: str) -> int:
-    s = [int(x) for x in s.strip("\n").split("\n")]
+    n = [int(x) for x in s.strip("\n").split("\n")]
     total = 0
-    for x in s:
+    for x in n:
         while x > 0:
             x = x // 3 - 2
             if x > 0:

@@ -56,7 +56,7 @@ def part_a(s: str) -> int:
     for x, y in a_visited.intersection(b_visited):
         m = min(m, abs(x) + abs(y))
 
-    return m
+    return int(m)
 
 
 def part_b(s: str) -> int:
@@ -105,7 +105,7 @@ def part_b(s: str) -> int:
     for x, y in set(a_path).intersection(set(b_path)):
         m = min(m, a_path.index((x, y)) + b_path.index((x, y)) + 2)
 
-    return m
+    return int(m)
 
 
 if __name__ == "__main__":

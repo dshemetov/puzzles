@@ -123,7 +123,7 @@ table year="":
     } | to md --pretty
 
 # Markdown table of mean run times in ms, laid out like `table`. Needs local inputs; pass a year to time only that one (slow for all).
-time-table year="" runs="3":
+time-table year="" runs="3" timeout="60":
     #!/usr/bin/env -S nu --no-config-file
     use aoc.nu
-    aoc time-table "{{year}}" ("{{all}}" != "") {{runs}}
+    aoc time-table "{{year}}" ("{{all}}" != "") {{runs}} {{timeout}}

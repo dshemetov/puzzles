@@ -11,10 +11,10 @@ import time
 
 
 def part_a(s: str) -> int:
-    s = [int(x) for x in s.strip("\n").split(",")]
-    s[1] = 12
-    s[2] = 2
-    return run_intcode(s)
+    n = [int(x) for x in s.strip("\n").split(",")]
+    n[1] = 12
+    n[2] = 2
+    return run_intcode(n)
 
 
 def run_intcode(s: list) -> int:
@@ -36,14 +36,15 @@ def run_intcode(s: list) -> int:
 
 
 def part_b(s: str) -> int:
-    s = [int(x) for x in s.strip("\n").split(",")]
+    n = [int(x) for x in s.strip("\n").split(",")]
     for i in range(99):
         for j in range(99):
-            t = s.copy()
+            t = n.copy()
             t[1] = i
             t[2] = j
             if run_intcode(t) == 19690720:
-                return 53 * 100 + j
+                return 100 * i + j
+    raise ValueError("Should not happen.")
 
 
 test_string = """1,9,10,3,2,3,11,0,99,30,40,50"""

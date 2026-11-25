@@ -277,10 +277,12 @@ export def time-year [year: int, all: bool] {
 }
 
 # Markdown table of mean run times in ms: one row per year and day file, one column per language.
-# Days without a local input are left blank, and failed runs show `err`.
-export def time-table [year: string, all: bool, runs: int] {
+# Days without a local input are left blank. A run that fails or prints fewer than two answers shows `err`,
+# and one that exceeds `timeout` seconds shows `timeout`; both count as unsolved. Raw rows go to .cache/times.json.
+export def time-table [year: string, all: bool, runs: int, timeout: int] {
     let years = if $year == "" { ls solutions | where type == dir | get name | path basename | sort } else { [$year] }
     let json = mktemp --suffix .json
+    let stripped = mktemp --suffix .txt
     mut rows = []
     for y in $years {
         for file in (solution-files ($y | into int) "*") {
@@ -289,15 +291,28 @@ export def time-table [year: string, all: bool, runs: int] {
             let input = input-path $n.day ($y | into int)
             let name = $"($y) d(pad $n.day)(if $n.variant == '' { '' } else { '-' + $n.variant })"
             let ms = if not ($input | path exists) { "" } else {
-                let argv = runner $file $input | str join ' '
-                let r = ^hyperfine -N --warmup 1 --runs $runs --export-json $json $argv | complete
-                if $r.exit_code != 0 { "err" } else { (open $json).results.0.summary.time_wall_clock.mean * 1000 | math round | into string }
+                mut input = $input
+                mut first = ^timeout $timeout ...(runner $file $input) | complete
+                # Older solutions expect no trailing newline in the input, so retry once on a stripped copy.
+                if $first.exit_code != 0 and $first.exit_code != 124 {
+                    open --raw $input | str trim --right | save --raw --force $stripped
+                    $input = $stripped
+                    $first = ^timeout $timeout ...(runner $file $input) | complete
+                }
+                let answers = $first.stdout | lines | where ($it | str trim) != ""
+                if $first.exit_code == 124 { "timeout" } else if $first.exit_code != 0 or ($answers | length) < 2 { "err" } else {
+                    let argv = runner $file $input | str join ' '
+                    ^hyperfine -N --warmup 1 --runs $runs --export-json $json $argv | complete | ignore
+                    (open $json).results.0.summary.time_wall_clock.mean * 1000 | math round | into string
+                }
             }
             print --stderr $"($name) ($n.ext): ($ms)"
-            $rows = $rows | append {name: $name, ext: $n.ext, ms: $ms}
+            $rows = $rows | append {year: $y, name: $name, ext: $n.ext, ms: $ms}
         }
     }
-    rm -f $json
+    rm -f $json $stripped
+    mkdir .cache
+    $rows | to json | save --force .cache/times.json
     let exts = $rows | get ext | uniq | sort
     $rows | group-by name | items {|name, rs|
         $exts | reduce --fold {day: $name} {|e, acc| $acc | insert $e ($rs | where ext == $e | get ms.0? | default "") }
