@@ -25,7 +25,7 @@ def parse_input(s: str) -> Counter:
 def get_number_fish_after_days(fish_ages: Counter, n: int) -> int:
     """
     Examples:
-    >>> get_number_fish_after_days(parse_input(test_string), 18)
+    >>> get_number_fish_after_days(parse_input("3,4,3,1,2"), 18)
     26
     """
     return int(pass_days(fish_ages, n).sum())
@@ -43,10 +43,6 @@ def pass_days(fish_ages: Counter, n: int = 1) -> np.ndarray:
 def part_b(s: str) -> int:
     fish_ages = parse_input(s)
     return get_number_fish_after_days(fish_ages, 256)
-
-
-test_string = """3,4,3,1,2
-"""
 
 
 if __name__ == "__main__":

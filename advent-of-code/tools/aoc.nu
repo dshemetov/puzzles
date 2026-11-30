@@ -205,6 +205,14 @@ export def debug [day: int, year: int, k: string = "", lang: string = "", varian
     exec uv run --no-project --with-requirements $file python -m pdb $file $pick.input ...$pick.params
 }
 
+# Open an interactive Python session with a day's functions, real input and examples loaded (see tools/repl.py).
+export def py-repl [day: int, year: int, variant: string = ""] {
+    let file = solution-file $day $year py $variant
+    fetch $day $year
+    let examples = glob $"examples/($year)/d(pad $day)*.txt" | sort | path relative-to $env.PWD
+    exec uv run --no-project --with-requirements $file python -i tools/repl.py $file (input-path $day $year) ...$examples
+}
+
 # Run a day's tests. Every language runs its normal entry point on each examples/<year>/dNN[.k].txt and
 # compares with dNN[.k].expected (one line per part, a then b; a blank line means that part is not checked).
 # An optional dNN[.k].params holds `key=value` lines (like `width=11`) passed to the solution after the input file.

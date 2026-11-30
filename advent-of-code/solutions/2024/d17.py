@@ -22,9 +22,6 @@ def parse_combo_operand(k: int, registers: dict[str, int]) -> int:
 
 
 def part_a(s: str) -> str:
-    if not s.strip():
-        s = test_string_17
-
     input_integers = [int(m.group(1)) for m in re.finditer(r"(\d+)", s)]
     registers = {"A": input_integers[0], "B": input_integers[1], "C": input_integers[2]}
     program = input_integers[3:]
@@ -89,15 +86,6 @@ def part_b(s: str) -> int:
 
     recurse(0, 1)
     return min(valid) if valid else 0
-
-
-test_string_17 = """
-Register A: 729
-Register B: 0
-Register C: 0
-
-Program: 0,1,5,4,3,0
-"""
 
 
 if __name__ == "__main__":

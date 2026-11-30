@@ -137,9 +137,6 @@ def transition_length(c1: str, c2: str, levels: int) -> int:
 def part_a(s: str) -> int:
     s = s.strip("\n")
 
-    if not s:
-        s = test_string
-
     # Number of directional key pads
     n = 2
     lines = s.split("\n")
@@ -183,9 +180,6 @@ def part_a(s: str) -> int:
 def part_b(s: str) -> int:
     s = s.strip("\n")
 
-    if not s:
-        s = test_string
-
     # Number of directional key pads
     n = 25
     lines = s.split("\n")
@@ -213,15 +207,6 @@ def part_b(s: str) -> int:
         total += score
 
     return total
-
-
-test_string = """
-029A: <vA<AA>>^AvAA<^A>A<v<A>>^AvA^A<vA>^A<v<A>^A>AAvA^A<v<A>A>^AAAvA<^A>A
-980A: <v<A>>^AAAvA^A<vA<AA>>^AvAA<^A>A<v<A>A>^AAAvA<^A>A<vA>^A<A>A
-179A: <v<A>>^A<vA<A>>^AAvAA<^A>A<v<A>>^AAvA^A<vA>^AA<A>A<v<A>A>^AAAvA<^A>A
-456A: <v<A>>^AA<vA<A>>^AAvAA<^A>A<vA>^A<A>A<vA>^A<A>A<v<A>A>^AAvA<^A>A
-379A: <v<A>>^AvA^A<vA<AA>>^AAvA<^A>AAvA^A<vA>^AA<A>A<v<A>A>^AAAvA<^A>A
-"""
 
 
 if __name__ == "__main__":

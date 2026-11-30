@@ -39,13 +39,8 @@ def part_a(s: str) -> int:
 
 def part_b(s: str) -> int:
     """
-    Examples:
-    >>> part_b(test_string3)
+    >>> part_b("LR\\n\\n11A = (11B, XXX)\\n11B = (XXX, 11Z)\\n11Z = (11B, XXX)\\n22A = (22B, XXX)\\n22B = (22C, 22C)\\n22C = (22Z, 22Z)\\n22Z = (22B, 22B)\\nXXX = (XXX, XXX)")
     6
-    """
-    """
-    Examples:
-    >>> part_b(get_puzzle_input(2023, 8))
     """
     commands, *network = s.strip("\n").splitlines()
 
@@ -72,20 +67,6 @@ def part_b(s: str) -> int:
         paths.append(path)
 
     return lcm(*lengths)
-
-
-test_string3 = """
-LR
-
-11A = (11B, XXX)
-11B = (XXX, 11Z)
-11Z = (11B, XXX)
-22A = (22B, XXX)
-22B = (22C, 22C)
-22C = (22Z, 22Z)
-22Z = (22B, 22B)
-XXX = (XXX, XXX)
-"""
 
 
 if __name__ == "__main__":

@@ -79,6 +79,12 @@ jl-repl day year=year:
         | str replace --all '@FILE@' $file | str replace --all '@INPUT@' $input
     exec julia --startup-file=no --project=@aoc -i -e $setup
 
+# Python REPL with a day loaded: `input`/`data` (real input raw/parsed), `example`/`ex_data`, `examples`. `load()` reloads after edits.
+py-repl day year=year:
+    #!/usr/bin/env -S nu --no-config-file
+    use aoc.nu
+    aoc py-repl {{day}} {{year}} "{{variant}}"
+
 # Time one day with hyperfine (whole process, including interpreter startup).
 time day year=year:
     #!/usr/bin/env -S nu --no-config-file

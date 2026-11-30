@@ -76,10 +76,6 @@ import time
 def part_a(s: str) -> int | None:
     """
     A total non-solution. The numbers are just too big.
-
-    Examples:
-    >>> part_a(test_string)
-    0
     """
     block = [b.split("\n") for b in s.strip().split("inp w\n")]
     var = [
@@ -109,11 +105,6 @@ def part_a(s: str) -> int | None:
 
 
 def part_b(s: str) -> int:
-    """
-    Examples:
-    >>> part_b(test_string)
-    0
-    """
     s = s.strip("\n")
     return 0
 
