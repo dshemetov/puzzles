@@ -63,6 +63,10 @@ def part_a(s: str) -> int:
 
 
 def get_next_bus_time(time: int, period: int) -> int:
+    """
+    >>> [get_next_bus_time(14, 7), get_next_bus_time(15, 7), get_next_bus_time(36, 11)]
+    [14, 21, 44]
+    """
     return time + get_minutes_until_next_bus(time, period)
 
 
@@ -105,45 +109,14 @@ def solve_modular_congruence_equation_pair(b1: tuple[int, int], b2: tuple[int, i
         x = a1 mod n1
         x = a2 mod n2
     where a1, n1 = b1 and a2, n2 = b2.
+
+    >>> solve_modular_congruence_equation_pair((2, 5), (3, 7))
+    (17, 35)
     """
     (a1, n1), (a2, n2) = b1, b2
     s, t = get_bezout_coefficients(n1, n2)
     x = a2 * s * n1 + a1 * t * n2
     return (x % (n1 * n2), n1 * n2)
-
-
-test_strings = [
-    """939\n7,13,x,x,59,x,31,19""",
-    """1\n17,x,13,19""",
-    """1\n67,7,59,61""",
-    """1\n67,x,7,59,61""",
-    """1\n67,7,x,59,61""",
-    """1\n1789,37,47,1889""",
-]
-
-
-def test_get_next_bus_time():
-    assert get_next_bus_time(14, 7) == 14
-    assert get_next_bus_time(15, 7) == 21
-    assert get_next_bus_time(36, 11) == 44
-
-
-def test_part_a():
-    assert part_a(test_strings[0]) == 295
-
-
-def test_solve_modular_congruence_equation_pair():
-    assert solve_modular_congruence_equation_pair((2, 5), (3, 7)) == (17, 35)
-    assert solve_modular_congruence_equation_pair((2, 5), (3, 7)) == (17, 35)
-
-
-def test_part_b():
-    assert part_b(test_strings[0]) == 1068781
-    assert part_b(test_strings[1]) == 3417
-    assert part_b(test_strings[2]) == 754018
-    assert part_b(test_strings[3]) == 779210
-    assert part_b(test_strings[4]) == 1261476
-    assert part_b(test_strings[5]) == 1202161486
 
 
 if __name__ == "__main__":

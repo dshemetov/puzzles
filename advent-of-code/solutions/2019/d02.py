@@ -18,6 +18,10 @@ def part_a(s: str) -> int:
 
 
 def run_intcode(s: list) -> int:
+    """
+    >>> run_intcode([1, 9, 10, 3, 2, 3, 11, 0, 99, 30, 40, 50])
+    3500
+    """
     i = 0
     while i < len(s):
         opcode = s[i]
@@ -45,10 +49,6 @@ def part_b(s: str) -> int:
             if run_intcode(t) == 19690720:
                 return 100 * i + j
     raise ValueError("Should not happen.")
-
-
-test_string = """1,9,10,3,2,3,11,0,99,30,40,50"""
-assert run_intcode([int(x) for x in test_string.split(",")]) == 3500
 
 
 if __name__ == "__main__":

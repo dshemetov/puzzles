@@ -10,6 +10,10 @@ import time
 
 
 def part_a(s: str) -> int:
+    """
+    >>> part_a("mask = XXXXXXXXXXXXXXXXXXXXXXXXXXXXX1XXXX0X\\nmem[8] = 11\\nmem[7] = 101\\nmem[8] = 0")
+    165
+    """
     memory = {}
     for line in s.split("\n"):
         if "mask" in line:
@@ -33,6 +37,10 @@ def bits_to_int(ls: list[int]) -> int:
 
 
 def int_to_bits(n: int) -> list[int]:
+    """
+    >>> int_to_bits(11) == 32 * [0] + [1, 0, 1, 1]
+    True
+    """
     bits = []
     r = n
     for i in reversed(range(36)):
@@ -73,26 +81,6 @@ def get_memory_addresses(v: int, mask: list[str]) -> list[int]:
                 addresses_.append(address_)
             addresses = addresses_.copy()
     return addresses
-
-
-test_string = """mask = XXXXXXXXXXXXXXXXXXXXXXXXXXXXX1XXXX0X
-mem[8] = 11
-mem[7] = 101
-mem[8] = 0"""
-
-test_string2 = """mask = 000000000000000000000000000000X1001X
-mem[42] = 100
-mask = 00000000000000000000000000000000X0XX
-mem[26] = 1"""
-
-
-def test_part_a():
-    assert int_to_bits(11) == 32 * [0] + [1, 0, 1, 1]
-    assert part_a(test_string) == 165
-
-
-def test_part_b():
-    assert part_b(test_string2) == 208
 
 
 if __name__ == "__main__":

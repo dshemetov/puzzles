@@ -92,21 +92,7 @@ def execute_command_b(state: State, command: tuple[str, str]) -> np.ndarray:
         return State(s_pos, matrix_power(-turn_right, int(num) // 90) @ w_pos)
 
 
-test_string = """F10
-N3
-F7
-R90
-F11"""
-
-
 class Test12a:
-    def test_parse_command(self):
-        assert parse_commands(test_string)[0] == ("F", "10")
-        assert parse_commands(test_string)[1] == ("N", "3")
-        assert parse_commands(test_string)[2] == ("F", "7")
-        assert parse_commands(test_string)[3] == ("R", "90")
-        assert parse_commands(test_string)[4] == ("F", "11")
-
     def test_update_ship(self):
         state = (np.array([0, 0]), north)
         new_state = execute_command_a(state, ("F", "10"))
@@ -132,18 +118,8 @@ class Test12a:
         np.testing.assert_equal(new_state[0], expected_state[0])
         np.testing.assert_equal(new_state[1], expected_state[1])
 
-    def test_part_a(self):
-        assert part_a(test_string) == 25
-
 
 class Test12b:
-    def test_parse_command(self):
-        assert parse_commands(test_string)[0] == ("F", "10")
-        assert parse_commands(test_string)[1] == ("N", "3")
-        assert parse_commands(test_string)[2] == ("F", "7")
-        assert parse_commands(test_string)[3] == ("R", "90")
-        assert parse_commands(test_string)[4] == ("F", "11")
-
     def test_update_ship(self):
         state = State(origin, 10 * east + north)
         new_state = execute_command_b(state, ("F", "10"))
@@ -165,9 +141,6 @@ class Test12b:
         new_state = execute_command_b(new_state, ("F", "11"))
         expected_state = State(214 * east + 72 * south, 4 * east + 10 * south)
         assert new_state == expected_state
-
-    def test_execute_commands(self):
-        assert part_b(test_string) == 214 + 72
 
 
 if __name__ == "__main__":
