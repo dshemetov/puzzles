@@ -4,23 +4,24 @@
 # ///
 """https://adventofcode.com/2026/day/1"""
 
+from collections import Counter
+
 import sys
 import time
 
-EXAMPLE = """\
-"""
+
+def parse(s: str) -> list[int]:
+    return list(map(int, s.strip("\n").splitlines()))
 
 
-def parse(s: str):
-    return s.strip("\n").splitlines()
+def part_a(data: list[int]) -> int:
+    (x, _), (y, _), (z, _) = Counter(data).most_common(3)
+    return x * y * z
 
 
-def part_a(data) -> int:
-    return 0
-
-
-def part_b(data) -> int:
-    return 0
+def part_b(data: list[int]) -> int:
+    (x, _), (y, _), (z, _) = Counter(data).most_common()[-3:]
+    return x * y * z
 
 
 if __name__ == "__main__":
