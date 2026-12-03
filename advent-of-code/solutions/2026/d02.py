@@ -3,26 +3,63 @@
 # dependencies = []
 # ///
 """https://adventofcode.com/2026/day/2"""
+from collections import Counter
 
 import ast
 import inspect
 import sys
 import time
 
-EXAMPLE = """\
-"""
+INDEX_STRING = "roygbv"
 
 
-def parse(s: str):
-    return s.strip("\n").splitlines()
+def parse(s: str) -> list[int]:
+    return [INDEX_STRING.index(x) for x in s.strip("\n")]
 
 
-def part_a(data) -> int:
-    return 0
+def part_a(data: list[int]) -> int:
+    total = 0
+    cur = 0
+    for x in data:
+        # print(x, distance(cur, x))
+        total += distance(cur, x)
+        cur = x
+    return total
 
 
-def part_b(data) -> int:
-    return 0
+def distance(x: int, y: int) -> int:
+    """An unsigned distance function on modular integers.
+
+    d(x, y) = 6 - (x - y mod 6)
+    """
+    if x < y:
+        return y - x
+    return 6 + y - x
+
+
+def part_b(data: list[int]) -> int:
+    """The main heuristics of the greedy search are:
+    - you always want to move to the same symbol, since that maximizes distance
+      therefore all rearrangements will contain runs of numbers
+    - if the same symbol is not available, you want to move to the symbol that maximizes
+      distance and that is always the symbol 'behind' you in the index, so we search
+      through that; looping around in the index if you go negative
+    - this greedy heuristic meets the lower bound solution, so with the frequencies
+      of the elements, we have a closed form solution
+
+    Given
+      d(u,v) = (v - u) + k - k * 1[u < v]
+    and a sequence c of color choices c_i
+      D(c) = \\sum_{t=1}^N d(c_{t-1}, c_t) = k N - k A(c) + c_N
+    (due to telescoping and c_0 = 0), where A(c) = |{t: c_{t-1} < c_t}|. This clearly
+    shows that minimizing "forward moves" is key to the optimal solution and the greedy
+    strategy follows exactly that. Thus the optimal greedy jumps once from 0 to the
+    highest color (e.g. 5) and descends after that, so, unless your input is degenerate,
+    A(c) = 1 and c_N = is the smallest non-zero color.
+    """
+    d = Counter(data)
+    nonzero = [k for k in d if k]
+    return 6 * len(data) - (6 - min(nonzero) if nonzero else 0)
 
 
 def params_for(part, extra: list[str]) -> dict:

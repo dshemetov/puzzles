@@ -58,6 +58,23 @@ example day k="" year=year:
     use aoc.nu
     aoc example {{day}} {{year}} "{{k}}" "{{lang}}" "{{variant}}"
 
+# Create the next empty example pair for a day: dNN.txt, then dNN.2.txt, dNN.3.txt... plus a matching .expected (one line per part).
+new-example day year=year:
+    #!/usr/bin/env -S nu --no-config-file
+    use aoc.nu
+    let day = ("{{day}}" | into int | into string | fill --alignment right --character '0' --width 2)
+    let dir = $"examples/{{year}}"
+    mkdir $dir
+    mut k = 1
+    mut stem = $"($dir)/d($day)"
+    while ($"($stem).txt" | path exists) {
+        $k += 1
+        $stem = $"($dir)/d($day).($k)"
+    }
+    "" | save $"($stem).txt"
+    "\n\n" | save $"($stem).expected"
+    print $"created ($stem).txt and ($stem).expected"
+
 # Python day under pdb on an example (`just debug 14 2`), or on the real input (`just debug 14 real`).
 debug day k="" year=year:
     #!/usr/bin/env -S nu --no-config-file
