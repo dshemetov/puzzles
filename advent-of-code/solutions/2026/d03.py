@@ -14,22 +14,34 @@ def parse(s: str) -> list[list[str]]:
     return [list(line) for line in s.strip("\n").splitlines()]
 
 
+def points(data: list[list[str]]) -> set[tuple[int, int]]:
+    return {(r, c) for r, l in enumerate(data) for c, ch in enumerate(l) if ch == "#"}
+
+
 def part_a(s: str) -> int:
     data = parse(s)
+    P = points(data)
     m, n = len(data), len(data[0])
     total = 0
-    for i in range(m):
-        for j in range(n):
-            if data[i][j] == '.':
-                continue
-            for r in range(min(m - i, m-j)):
-                ...
-    return 0
+    for p in P:
+        for r in range(1, min(m - p[0], n - p[1])):
+            if {(p[0] + r, p[1]), (p[0], p[1] + r), (p[0] + r, p[1] + r)} <= P:
+                total += 1
+    return total
 
 
 def part_b(s: str) -> int:
     data = parse(s)
-    return 0
+    P = points(data)
+    m, n = len(data), len(data[0])
+    total = 0
+    for p1 in P:
+        for p2 in P:
+            if p1 == p2: continue
+            dr, dc = p2[0] - p1[0], p2[1] - p1[1]
+            if {(p2[0] - dc, p2[1] + dr), (p1[0] - dc, p1[1] + dr)} <= P:
+                total += 1
+    return total // 4
 
 
 def params_for(part, extra: list[str]) -> dict:
