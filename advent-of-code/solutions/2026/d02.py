@@ -17,7 +17,8 @@ def parse(s: str) -> list[int]:
     return [INDEX_STRING.index(x) for x in s.strip("\n")]
 
 
-def part_a(data: list[int]) -> int:
+def part_a(s: str) -> int:
+    data = parse(s)
     total = 0
     cur = 0
     for x in data:
@@ -37,7 +38,7 @@ def distance(x: int, y: int) -> int:
     return 6 + y - x
 
 
-def part_b(data: list[int]) -> int:
+def part_b(s: str) -> int:
     """The main heuristics of the greedy search are:
     - you always want to move to the same symbol, since that maximizes distance
       therefore all rearrangements will contain runs of numbers
@@ -57,6 +58,7 @@ def part_b(data: list[int]) -> int:
     highest color (e.g. 5) and descends after that, so, unless your input is degenerate,
     A(c) = 1 and c_N = is the smallest non-zero color.
     """
+    data = parse(s)
     d = Counter(data)
     nonzero = [k for k in d if k]
     return 6 * len(data) - (6 - min(nonzero) if nonzero else 0)
@@ -70,8 +72,8 @@ def params_for(part, extra: list[str]) -> dict:
 
 
 if __name__ == "__main__":
-    data = parse(open(sys.argv[1]).read())
+    s = open(sys.argv[1]).read()
     for part in (part_a, part_b):
         t = time.perf_counter()
-        print(part(data, **params_for(part, sys.argv[2:])))
+        print(part(s, **params_for(part, sys.argv[2:])))
         print(f"{part.__name__}: {time.perf_counter() - t:.4f}s", file=sys.stderr)

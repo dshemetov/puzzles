@@ -14,19 +14,21 @@ def parse(s: str) -> list[int]:
     return list(map(int, s.strip("\n").splitlines()))
 
 
-def part_a(data: list[int]) -> int:
+def part_a(s: str) -> int:
+    data = parse(s)
     (x, _), (y, _), (z, _) = Counter(data).most_common(3)
     return x * y * z
 
 
-def part_b(data: list[int]) -> int:
+def part_b(s: str) -> int:
+    data = parse(s)
     (x, _), (y, _), (z, _) = Counter(data).most_common()[-3:]
     return x * y * z
 
 
 if __name__ == "__main__":
-    data = parse(open(sys.argv[1]).read())
+    s = open(sys.argv[1]).read()
     for part in (part_a, part_b):
         t = time.perf_counter()
-        print(part(data))
+        print(part(s))
         print(f"{part.__name__}: {time.perf_counter() - t:.4f}s", file=sys.stderr)

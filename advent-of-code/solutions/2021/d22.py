@@ -27,12 +27,12 @@ def parse(s: str) -> list[tuple[bool, Box]]:
     return steps
 
 
-def part_a(s: list[tuple[bool, Box]]) -> int:
-    return count_lit(s, INIT_REGION)
+def part_a(s: str) -> int:
+    return count_lit(parse(s), INIT_REGION)
 
 
-def part_b(s: list[tuple[bool, Box]]) -> int:
-    return count_lit(s)
+def part_b(s: str) -> int:
+    return count_lit(parse(s))
 
 
 def count_lit(steps: list[tuple[bool, Box]], region: Box | None = None) -> int:
@@ -81,8 +81,8 @@ def volume(box: Box) -> int:
 
 
 if __name__ == "__main__":
-    data = parse(open(sys.argv[1]).read())
+    s = open(sys.argv[1]).read()
     for part in (part_a, part_b):
         t = time.perf_counter()
-        print(part(data))
+        print(part(s))
         print(f"{part.__name__}: {time.perf_counter() - t:.4f}s", file=sys.stderr)

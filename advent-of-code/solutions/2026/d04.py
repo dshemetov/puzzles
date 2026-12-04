@@ -38,13 +38,12 @@ def solve(lines: list[str]) -> int:
     return total
 
 
-def part_a(data: list[str]) -> int:
-    return solve(data)
+def part_a(s: str) -> int:
+    return solve(parse(s))
 
 
-def part_b(data: list[str]) -> int:
-    data = ["".join(data)]
-    return solve(data)
+def part_b(s: str) -> int:
+    return solve(["".join(parse(s))])
 
 
 def params_for(part, extra: list[str]) -> dict:
@@ -55,8 +54,8 @@ def params_for(part, extra: list[str]) -> dict:
 
 
 if __name__ == "__main__":
-    data = parse(open(sys.argv[1]).read())
+    s = open(sys.argv[1]).read()
     for part in (part_a, part_b):
         t = time.perf_counter()
-        print(part(data, **params_for(part, sys.argv[2:])))
+        print(part(s, **params_for(part, sys.argv[2:])))
         print(f"{part.__name__}: {time.perf_counter() - t:.4f}s", file=sys.stderr)

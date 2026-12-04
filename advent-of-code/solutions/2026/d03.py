@@ -14,7 +14,8 @@ def parse(s: str) -> list[list[str]]:
     return [list(line) for line in s.strip("\n").splitlines()]
 
 
-def part_a(data: list[list[str]]) -> int:
+def part_a(s: str) -> int:
+    data = parse(s)
     m, n = len(data), len(data[0])
     total = 0
     for i in range(m):
@@ -26,7 +27,8 @@ def part_a(data: list[list[str]]) -> int:
     return 0
 
 
-def part_b(data) -> int:
+def part_b(s: str) -> int:
+    data = parse(s)
     return 0
 
 
@@ -38,8 +40,8 @@ def params_for(part, extra: list[str]) -> dict:
 
 
 if __name__ == "__main__":
-    data = parse(open(sys.argv[1]).read())
+    s = open(sys.argv[1]).read()
     for part in (part_a, part_b):
         t = time.perf_counter()
-        print(part(data, **params_for(part, sys.argv[2:])))
+        print(part(s, **params_for(part, sys.argv[2:])))
         print(f"{part.__name__}: {time.perf_counter() - t:.4f}s", file=sys.stderr)
